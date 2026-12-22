@@ -6,6 +6,7 @@ EduFlow is a student learning platform built with React. Students can find cours
 
 It was built for Assignment No. 3 (React-Based Web Application) of Web Application Development at Capital University of Science & Technology (CUST), Islamabad.
 
+- **Live application:** https://eduflow-student-portal-red.vercel.app
 - **Repository:** https://github.com/harisaltaf151-bit/eduflow-react-student-portal
 
 ![EduFlow dashboard](docs/screenshots/dashboard.png)
