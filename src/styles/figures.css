@@ -1,0 +1,172 @@
+/* Course figures. The same classes are drawn in ink on a plate or in chalk on
+   the board, depending on the variables set by the parent. */
+
+.course-figure {
+  --fig-ink: var(--ink);
+  --fig-accent: var(--accent);
+  --fig-paper: var(--plate);
+  --fig-inverse: #fff;
+  color: var(--fig-ink);
+}
+
+.board .course-figure {
+  --fig-ink: var(--chalk);
+  --fig-accent: var(--chalk-accent);
+  --fig-paper: var(--board);
+  --fig-inverse: var(--board);
+}
+
+.course-figure svg {
+  display: block;
+  width: 100%;
+}
+
+.course-figure figcaption {
+  font: italic 400 14px/1.4 var(--font-figure);
+}
+
+.course-figure path,
+.course-figure circle,
+.course-figure rect {
+  fill: none;
+  stroke: var(--fig-ink);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.course-figure .fig-faint {
+  stroke-width: 1;
+  opacity: 0.28;
+}
+
+.course-figure .fig-dashed {
+  stroke-dasharray: 4 4;
+}
+
+.course-figure .fig-solid {
+  fill: var(--fig-paper);
+}
+
+.course-figure .fig-accent {
+  stroke: var(--fig-accent);
+  stroke-width: 2.4;
+}
+
+.course-figure .fig-solid--accent {
+  stroke: var(--fig-accent);
+  stroke-width: 2.4;
+}
+
+.course-figure .fig-fill {
+  fill: var(--fig-accent);
+  stroke: var(--fig-accent);
+}
+
+.course-figure .fig-tint {
+  fill: var(--fig-accent);
+  stroke: none;
+  opacity: 0.14;
+}
+
+.fig-label {
+  fill: var(--fig-ink);
+  font: italic 400 14px var(--font-figure);
+}
+
+.fig-label--inverse {
+  fill: var(--fig-inverse);
+  font-weight: 600;
+}
+
+/* Arrowheads are defined inside each figure so they pick up its colours. */
+.course-figure .fig-line.fig-arrow {
+  marker-end: var(--arrow-ink);
+}
+
+.course-figure .fig-accent.fig-arrow {
+  marker-end: var(--arrow-accent);
+}
+
+.course-figure .fig-arrowhead {
+  fill: var(--fig-ink);
+  stroke: none;
+}
+
+.course-figure .fig-arrowhead--accent {
+  fill: var(--fig-accent);
+}
+
+/* The key idea in each figure is drawn on when a board first appears. */
+.board .fig-accent[pathLength='1'] {
+  stroke-dasharray: 1;
+  animation: draw 900ms 150ms var(--ease) backwards;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Progress line */
+
+.flow-track {
+  --stop: 14px;
+  --track-done: var(--accent);
+  --track-todo: #c5cfca;
+  --track-paper: var(--surface);
+  display: flex;
+  align-items: center;
+}
+
+.board .flow-track {
+  --stop: 18px;
+  --track-done: var(--chalk-accent);
+  --track-todo: #55796b;
+  --track-paper: var(--board);
+}
+
+.flow-track__stop {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.flow-track__stop:last-child {
+  flex: none;
+}
+
+.flow-track__stop::before {
+  flex: none;
+  width: var(--stop);
+  height: var(--stop);
+  border: 2px solid var(--track-todo);
+  border-radius: 50%;
+  background: var(--track-paper);
+  content: '';
+  transition:
+    background-color 240ms,
+    border-color 240ms;
+}
+
+.flow-track__stop:not(:last-child)::after {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, var(--track-done) 50%, var(--track-todo) 50%) 100% 0 / 200% 100%;
+  content: '';
+  transition: background-position 360ms var(--ease);
+}
+
+.flow-track__stop.is-done::before {
+  border-color: var(--track-done);
+  background: var(--track-done);
+}
+
+.flow-track__stop.is-done::after {
+  background-position: 0 0;
+}
+
+.flow-track__stop.is-next::before {
+  border-width: 3px;
+  border-color: var(--track-done);
+}
